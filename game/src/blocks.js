@@ -1,0 +1,37 @@
+// The handful of block kinds in Skyfall Isles. Each one names an atlas tile for its top,
+// side and bottom face, whether it is solid, and what breaking it hands back.
+
+export const AIR = 0;
+
+export const BLOCK = {
+  GRASS: 1,
+  STONE: 2,
+  WOOD: 3,
+  BRIDGE: 4,
+  CRYSTAL: 5,
+};
+
+// Tile indices match the order textures.js paints into the atlas.
+export const BLOCK_DEFS = {
+  [BLOCK.GRASS]: { id: 'grass', label: 'Sod', tiles: [0, 1, 1], solid: true, drop: 'grass' },
+  [BLOCK.STONE]: { id: 'stone', label: 'Stone', tiles: [2, 2, 2], solid: true, drop: 'stone' },
+  [BLOCK.WOOD]: { id: 'wood', label: 'Timber', tiles: [3, 3, 3], solid: true, drop: 'wood' },
+  [BLOCK.BRIDGE]: { id: 'bridge', label: 'Bridge', tiles: [4, 4, 4], solid: true, drop: 'bridge' },
+  [BLOCK.CRYSTAL]: { id: 'crystal', label: 'Crystal', tiles: [5, 5, 5], solid: true, drop: 'crystal', glow: true },
+};
+
+// Which hotbar slot places which block id.
+export const PLACEABLE = {
+  stone: BLOCK.STONE,
+  bridge: BLOCK.BRIDGE,
+  wood: BLOCK.WOOD,
+  grass: BLOCK.GRASS,
+};
+
+export function blockDef(id) {
+  return BLOCK_DEFS[id] ?? null;
+}
+
+export function isSolid(id) {
+  return id !== AIR;
+}

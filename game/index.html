@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyfall Isles — the isle is falling inward</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="world" aria-label="Skyfall Isles: a floating voxel isle that crumbles at its edge while you bridge out to six sky crystals"></canvas>
+
+<div id="flash"></div>
+
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div class="panel panel-crystal">
+      <div class="hud-label">Sky crystals</div>
+      <div class="crystal-row">
+        <span id="crystal-count">0/6</span>
+        <span id="crystal-pips"></span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="hud-label">Isle integrity</div>
+      <div class="bar"><div id="integrity-fill"></div></div>
+      <div class="bar-note"><span id="integrity-value">100%</span> still standing</div>
+    </div>
+    <div class="panel panel-stats">
+      <div><span class="hud-label">Placed</span><span id="placed-value">0</span></div>
+      <div><span class="hud-label">Score</span><span id="score-value">0</span></div>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div class="panel panel-clock">
+      <div class="hud-label">Next collapse</div>
+      <div id="countdown-value">0:24</div>
+      <div id="countdown-ring" class="bar-note">RING 13 / 13</div>
+    </div>
+  </div>
+
+  <div id="warning">EDGE COLLAPSE INCOMING</div>
+
+  <div id="crosshair"><span class="dot"></span></div>
+
+  <div id="toast"></div>
+
+  <div class="hud-bottom">
+    <div id="hotbar"></div>
+    <div class="selected"><span id="selected-name">Stone</span> selected</div>
+  </div>
+</div>
+
+<div id="screen-start" class="screen">
+  <div class="screen-inner">
+    <div class="eyebrow">A floating voxel isle &middot; six crystals &middot; one countdown</div>
+    <h1>SKYFALL<br><span>ISLES</span></h1>
+    <p class="tagline">The isle is falling inward, ring by ring. Nothing you build can hold it.
+      Bridge out to the small islands before the ground under your feet drops into the sky.</p>
+    <button id="play-button" class="action">Enter the isle</button>
+    <div class="controls">
+      <div><b>WASD</b> walk &middot; <b>Space</b> jump &middot; <b>Shift</b> run</div>
+      <div><b>Left click</b> mine &middot; <b>Right click</b> place &middot; <b>1–4</b> pick block</div>
+      <div><b>R</b> restart &middot; <b>M</b> mute &middot; <b>Esc</b> pause</div>
+    </div>
+    <div class="seed-line">world seed <span id="seed-label">1337</span> &middot; gather 6 crystals &middot; don't fall</div>
+  </div>
+</div>
+
+<div id="screen-end" class="screen hidden">
+  <div class="screen-inner">
+    <div class="eyebrow" id="end-eyebrow">Run over</div>
+    <h2 id="end-title">LOST TO THE VOID</h2>
+    <p class="tagline" id="end-reason">The last block gave way under you.</p>
+    <div class="stat-grid">
+      <div><span>Crystals</span><b id="end-crystals">0/6</b></div>
+      <div><span>Blocks placed</span><b id="end-placed">0</b></div>
+      <div><span>Survived</span><b id="end-time">0:00</b></div>
+      <div><span>Isle integrity</span><b id="end-integrity">0%</b></div>
+    </div>
+    <div class="score-big">SCORE <b id="end-score">0</b></div>
+    <button id="again-button" class="action">Run again <span class="key-hint">R</span></button>
+    <div class="end-hint">press <b>R</b> anywhere to launch a fresh run</div>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <div class="screen-inner compact">
+    <h2>PAUSED</h2>
+    <p class="tagline">The isle waits for no one — but the clock does.</p>
+    <button id="resume-button" class="action">Back to the isle</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
