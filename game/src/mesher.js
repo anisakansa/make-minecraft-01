@@ -1,6 +1,7 @@
 // Skyfall Isles — visible-face voxel meshing into a BufferGeometry.
 // Copy visible voxels into a single BufferGeometry: only faces touching air are emitted,
 // each with an atlas tile, a directional shade and per-vertex ambient occlusion.
+// Key export: buildVoxelGeometry(world) — the single BufferGeometry Game hands to the chunk mesh.
 
 import * as THREE from 'three';
 import { AIR, BLOCK_DEFS } from './blocks.js';

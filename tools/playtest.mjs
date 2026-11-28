@@ -1,6 +1,7 @@
 // Development playtest: drives the real game in headless Chromium with real key and mouse
 // events and checks the loop end to end (title, walk, mine, place, collapse, win, lose,
 // restart). Not part of the entry; it is how the build was verified.
+// Main entry: the top-level await script that launches Chromium, drives the page and asserts each step.
 import { chromium } from '/tmp/pw2/node_modules/playwright/index.mjs';
 
 const browser = await chromium.launch({

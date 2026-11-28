@@ -2,6 +2,7 @@
 // Deterministic randomness: the whole world and every texture is built from the seed
 // carried in the URL, so the same seed always produces the same isles. No Math.random,
 // no clock, so screenshots and replays stay reproducible.
+// Key export: createRng(seedText) — with hashSeed(), mulberry32() and valueNoise2D() underneath.
 
 export function hashSeed(text) {
   let h = 2166136261 >>> 0;

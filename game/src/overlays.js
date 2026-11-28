@@ -1,6 +1,7 @@
 // Skyfall Isles — title, pause and end screen switching.
 // Title, pause and end screens: shows the right overlay, fills the end screen's run
 // summary and reports which button the player pressed. All copy lives in index.html.
+// Key exports: class Overlays (show/showEnd/hide) and formatClock(seconds).
 
 export function formatClock(seconds) {
   const total = Math.max(0, Math.floor(seconds));

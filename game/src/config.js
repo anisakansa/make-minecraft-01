@@ -1,5 +1,6 @@
 // Skyfall Isles — central config: tuning constants in one place — world size, the isle that crumbles,
 // the islets you bridge to, collapse pacing, starting inventory and the score weights.
+// Key exports: WORLD, ISLE, ISLETS, CRYSTALS_PER_ISLET, COLLAPSE, PLAYER and SCORE.
 
 export const WORLD = { width: 80, height: 48, depth: 80 };
 

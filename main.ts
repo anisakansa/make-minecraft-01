@@ -11,6 +11,9 @@
 //
 // The caps below are the scorer's own (game/ 993 entries and 48 MiB, 4 screenshots of at
 // most 256 KiB, 160 KiB of dossier text), so a run here fails where the gate would.
+//
+// Output contract: $MAKEFUN_OUTPUT_DIR/game/ (copied), /screenshots/ (copied) and /dossier.json
+// (buildDossier from vendor/makefun-game.ts).
 
 import { cpSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

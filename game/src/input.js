@@ -1,6 +1,7 @@
 // Skyfall Isles — keyboard and pointer-lock mouse input.
 // Keyboard and mouse: pointer-lock look, WASD flags, one-shot key presses for the hotbar
 // and restart, and left/right click actions for mining and building.
+// Key export: class Input — held(), tapped(), movement(), takeLook()/takeMine()/takePlace().
 
 export class Input {
   constructor(canvas) {

@@ -1,6 +1,7 @@
 // Skyfall Isles — first-person AABB physics against the voxel grid.
 // First-person physics: a small AABB against the voxel grid, walked one axis at a time so
 // sliding along walls and landing on edges stays smooth. Falling past the void depth is a loss.
+// Key export: class Player — step(dt, input) physics plus eyePosition() and forwardVector().
 
 import * as THREE from 'three';
 import { PLAYER } from './config.js';

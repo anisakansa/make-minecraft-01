@@ -1,6 +1,7 @@
 // Skyfall Isles — the first-person held-block view model.
 // The first-person hand: a small cube of the selected block bobbing at the bottom right of
 // the view, built from the same atlas so it always matches what the player is holding.
+// Key export: class Hand — swaps the held block mesh on selection and animates the bob.
 
 import * as THREE from 'three';
 import { BLOCK_DEFS } from './blocks.js';

@@ -1,6 +1,7 @@
 // Skyfall Isles — the six collectible sky crystals and their pickup logic.
 // The six sky crystals: one hovering shard cluster per islet, spinning over a crystal
 // plinth. Touching one banks it, pays a bundle of blocks and pushes the score up.
+// Key export: class CrystalField — builds the shard meshes, spins them and handles pickup.
 
 import * as THREE from 'three';
 import { ISLETS, CRYSTALS_PER_ISLET } from './config.js';

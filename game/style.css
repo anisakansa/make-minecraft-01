@@ -1,5 +1,6 @@
 /* Skyfall Isles — UI stylesheet: all UI is drawn in HTML over the canvas — dusk-indigo panels, warm
-   ember accents for danger, violet for crystals. No web fonts, no images. */
+   ember accents for danger, violet for crystals. No web fonts, no images.
+   Main hooks: .panel for HUD cards, .screen for overlays and .hidden to toggle visibility. */
 
 :root {
   --ink: #14162b;

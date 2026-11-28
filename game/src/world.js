@@ -1,6 +1,7 @@
 // Skyfall Isles — voxel grid storage and deterministic world generation.
 // The voxel world: fixed-size grid storage plus the deterministic generation of one
 // floating isle (tagged by collapse ring) and the islets around it that never crumble.
+// Key export: class VoxelWorld — get/set/clear/solid storage plus generate() and integrity().
 
 import { WORLD, ISLE, ISLETS } from './config.js';
 import { AIR, BLOCK } from './blocks.js';

@@ -1,5 +1,6 @@
 // Capture harness (development only, not part of the entry): loads each staged shot in a
 // real headless Chromium with WebGL, fails on console/page errors and saves JPEGs.
+// Main entry: the top-level await script that loops ?shot=<kind> targets and writes screenshots/<kind>.jpg.
 import { chromium } from '/tmp/pw2/node_modules/playwright/index.mjs';
 import { writeFileSync } from 'node:fs';
 

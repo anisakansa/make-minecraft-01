@@ -1,6 +1,7 @@
 // Skyfall Isles — block kinds, atlas tiles and break drops.
 // The handful of block kinds in Skyfall Isles. Each one names an atlas tile for its top,
 // side and bottom face, whether it is solid, and what breaking it hands back.
+// Key exports: BLOCK/BLOCK_DEFS with the blockDef(id) and isSolid(id) lookups.
 
 export const AIR = 0;
 

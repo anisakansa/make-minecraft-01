@@ -1,6 +1,7 @@
 // Skyfall Isles — staged screenshot scenes driven by the query string.
 // Staged scenes for the entry's screenshots: ?shot=start|play|build|end&seed=N builds a
 // deterministic slice of a run, then sets window.__shotReady once the stage has drawn.
+// Key export: prepareShot(game, kind) — the staging entry the tools/capture.mjs harness drives.
 
 import { BLOCK, PLACEABLE } from './blocks.js';
 import { ISLE, CRYSTAL_TOTAL } from './config.js';

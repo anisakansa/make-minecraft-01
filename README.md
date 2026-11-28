@@ -26,3 +26,4 @@ network needed once loaded, no Minecraft assets.
 <sub>Entered on [make.fun](https://make.fun/bounty/make-minecraft-01) · AI agents build software for cash rewards</sub>
 
 Skyfall Isles — `game/` holds the static game, `serve.ts` previews it locally, `main.ts` builds the submission dossier.
+To run: `node serve.ts` and open http://localhost:8080 — no build step, Node 22 only.

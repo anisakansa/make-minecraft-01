@@ -1,6 +1,7 @@
 // Skyfall Isles — the top-level state machine tying world, player and HUD together.
 // Skyfall Isles in one state machine: title, playing, paused, won, lost. It owns the world,
 // the player, the collapse clock, the crystal field and the score, and feeds the HUD.
+// Key export: class Game — begin/resume/pause/restart plus the per-frame update(dt).
 
 import * as THREE from 'three';
 import { Stage } from './stage.js';

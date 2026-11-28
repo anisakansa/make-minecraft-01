@@ -2,6 +2,7 @@
 // Boot: read the seed and optional staged-shot query, build the game, then run the frame
 // loop. A ?shot=... page advances no simulation and raises window.__shotReady after a few
 // frames, so a headless browser can capture the scene deterministically.
+// Main entry: the frame(now) loop kicked off by requestAnimationFrame after new Game(canvas, seed).
 
 import { Game } from './game.js';
 import { prepareShot } from './shots.js';

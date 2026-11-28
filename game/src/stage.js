@@ -1,6 +1,7 @@
 // Skyfall Isles — renderer, camera, sky, lights and clouds.
 // The 3D stage: renderer, camera, a painted sky gradient, stars, drifting cloud slabs and
 // the lights that give the voxels their shape. Nothing here knows about gameplay.
+// Key export: class Stage — sizes and renders the scene via resize(), followCamera(dt) and render().
 
 import * as THREE from 'three';
 
