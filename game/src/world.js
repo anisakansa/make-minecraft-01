@@ -1,3 +1,4 @@
+// Skyfall Isles — voxel grid storage and deterministic world generation.
 // The voxel world: fixed-size grid storage plus the deterministic generation of one
 // floating isle (tagged by collapse ring) and the islets around it that never crumble.
 

@@ -1,3 +1,4 @@
+// Skyfall Isles — visible-face voxel meshing into a BufferGeometry.
 // Copy visible voxels into a single BufferGeometry: only faces touching air are emitted,
 // each with an atlas tile, a directional shade and per-vertex ambient occlusion.
 

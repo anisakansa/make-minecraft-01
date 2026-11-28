@@ -1,3 +1,4 @@
+// Skyfall Isles — staged screenshot scenes driven by the query string.
 // Staged scenes for the entry's screenshots: ?shot=start|play|build|end&seed=N builds a
 // deterministic slice of a run, then sets window.__shotReady once the stage has drawn.
 

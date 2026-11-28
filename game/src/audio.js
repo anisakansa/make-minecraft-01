@@ -1,3 +1,4 @@
+// Skyfall Isles — synthesized WebAudio sound effects and ambience.
 // All sound is synthesized on the spot with WebAudio: filtered noise for stone, a woody
 // knock for bridging, chimes for crystals, a low rumble for the collapse. No audio files.
 

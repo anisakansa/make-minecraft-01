@@ -1,3 +1,4 @@
+// Skyfall Isles — procedural canvas atlas painting for block art.
 // Procedural block art: every tile is painted at load time into a canvas atlas, so the
 // game ships no image files at all. Sixteen-pixel tiles keep the chunky voxel read.
 

@@ -1,4 +1,5 @@
-// Skyfall Isles — hand-in program (Node 22, standard library only, no build step).
+// Skyfall Isles — hand-in program: copies game/ and screenshots/ into /output and writes dossier.json
+// (Node 22, standard library only, no build step).
 //
 // The game itself is plain static files in game/ (index.html, style.css, src/*.js and the
 // vendored three.js build): open game/index.html from any static server and it plays

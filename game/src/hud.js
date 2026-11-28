@@ -1,3 +1,4 @@
+// Skyfall Isles — DOM readouts for crystals, integrity, countdown, score and hotbar.
 // The on-screen readouts: crystal tally with pips, isle integrity bar, collapse countdown,
 // blocks placed, score, the block hotbar and the warning banner. Plain DOM over the canvas.
 

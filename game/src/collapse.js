@@ -1,3 +1,4 @@
+// Skyfall Isles — the crumbling-isle countdown and ring clock.
 // The twist's clock: the isle's outer ring crumbles on a countdown, then the next one in,
 // all the way to the middle. Only the original isle is tagged with rings, so a bridge the
 // player builds outward is the one thing that does not fall — but it never stops the decay.

@@ -1,3 +1,4 @@
+// Skyfall Isles — pooled particle crumbs and screen flashes.
 // Crumbs: a small pool of instanced cubes that fly out of broken blocks and falling rings,
 // then drop into the void. Also owns the short screen flashes for hits and damage.
 

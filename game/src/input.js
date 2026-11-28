@@ -1,3 +1,4 @@
+// Skyfall Isles — keyboard and pointer-lock mouse input.
 // Keyboard and mouse: pointer-lock look, WASD flags, one-shot key presses for the hotbar
 // and restart, and left/right click actions for mining and building.
 

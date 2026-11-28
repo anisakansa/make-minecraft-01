@@ -1,4 +1,4 @@
-// Local preview server for game/ (Node 22, standard library only): `node serve.ts` opens
+// Skyfall Isles — local preview server for game/ (Node 22, standard library only): `node serve.ts` opens
 // the game on http://localhost:8080. It serves only files inside game/, with the MIME types
 // a browser needs for modules and textures, and no caching while you iterate.
 

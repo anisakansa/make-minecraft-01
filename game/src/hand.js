@@ -1,3 +1,4 @@
+// Skyfall Isles — the first-person held-block view model.
 // The first-person hand: a small cube of the selected block bobbing at the bottom right of
 // the view, built from the same atlas so it always matches what the player is holding.
 

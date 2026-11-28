@@ -1,3 +1,4 @@
+// Skyfall Isles — title, pause and end screen switching.
 // Title, pause and end screens: shows the right overlay, fills the end screen's run
 // summary and reports which button the player pressed. All copy lives in index.html.
 

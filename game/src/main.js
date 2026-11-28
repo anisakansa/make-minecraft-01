@@ -1,3 +1,4 @@
+// Skyfall Isles — boot entry: seed and query parsing, then the frame loop.
 // Boot: read the seed and optional staged-shot query, build the game, then run the frame
 // loop. A ?shot=... page advances no simulation and raises window.__shotReady after a few
 // frames, so a headless browser can capture the scene deterministically.
