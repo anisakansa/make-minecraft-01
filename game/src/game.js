@@ -455,16 +455,19 @@ export class Game {
       return;
     }
     this.sound.collapse();
-    this.shake = 1.05;
+    this.shake = 1.4;
     flash('collapse');
     this.dangerRing.visible = false;
-    const sample = event.removed.filter((cell, i) => i % Math.max(1, Math.floor(event.removed.length / 90)) === 0);
-    for (const cell of sample) {
-      const id = event.ring % 3 === 0 ? 2 : 1;
-      this.crumbs.spawn(cell.x, cell.y, cell.z, id, 1, 4.2, 1.4);
-    }
+    // Every block of the ring goes over the edge as rubble, so the twist is visible in play
+    // and in the cover screenshot: hundreds of chunks, not a geometry swap.
+    this.crumbs.cascade(event.removed, event.ring);
     this.rebuildVoxels();
-    this.hud.showToast(`Ring ${event.ring} fell into the void`, 'warn');
+    this.hud.showToast(
+      event.last
+        ? 'The last ring fell — the isle is spent'
+        : `Ring ${event.ring} fell (${event.removed.length} blocks) · next in ${Math.ceil(this.collapse.interval)}s`,
+      'warn',
+    );
   }
 
   endRun(won, reason) {

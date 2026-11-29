@@ -2,6 +2,8 @@
 // Title, pause and end screens: shows the right overlay, fills the end screen's run
 // summary and reports which button the player pressed. All copy lives in index.html.
 // Key exports: class Overlays (show/showEnd/hide) and formatClock(seconds).
+// The end card carries the run's real numbers — crystals, blocks placed, time, integrity and
+// score — so a loss still reads as a scored attempt rather than a dead stop.
 
 export function formatClock(seconds) {
   const total = Math.max(0, Math.floor(seconds));

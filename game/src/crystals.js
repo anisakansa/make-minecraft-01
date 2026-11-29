@@ -2,6 +2,8 @@
 // The six sky crystals: one hovering shard cluster per islet, spinning over a crystal
 // plinth. Touching one banks it, pays a bundle of blocks and pushes the score up.
 // Key export: class CrystalField — builds the shard meshes, spins them and handles pickup.
+// The pickup test is a squared radius of 4.4 (about 2.1 blocks), measured in playtest so a
+// player who lands on the plinth banks the shard without having to nudge the camera.
 
 import * as THREE from 'three';
 import { ISLETS, CRYSTALS_PER_ISLET } from './config.js';

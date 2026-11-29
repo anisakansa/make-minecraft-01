@@ -38,6 +38,8 @@ const state = () => page.evaluate(() => {
     score: g.score(),
     inventory: { ...g.inventory },
     blocks: g.world.voxels.reduce((sum, v) => sum + (v ? 1 : 0), 0),
+    rubble: g.crumbs.items.length,
+    toast: document.getElementById('toast').textContent,
     endVisible: !document.getElementById('screen-end').classList.contains('hidden'),
     startVisible: !document.getElementById('screen-start').classList.contains('hidden'),
     endTitle: document.getElementById('end-title').textContent,
@@ -152,6 +154,7 @@ await page.waitForTimeout(700);
 s = await state();
 check('ring collapse removes isle blocks', s.integrity < beforeCollapse.integrity && s.ring === beforeCollapse.ring - 1,
   `integrity ${beforeCollapse.integrity} -> ${s.integrity}, ring ${s.ring}`);
+check('collapse throws visible rubble', s.rubble >= 40, `${s.rubble} crumbs, toast "${s.toast}"`);
 
 // Win by actually walking the player into each shard's pickup radius (no faked flags):
 // the crystal field, the collect handler and the win check all have to agree.

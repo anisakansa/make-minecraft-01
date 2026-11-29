@@ -22,16 +22,19 @@ function layBridge(world, from, to, { gapStart = 1, gapEnd = 1 } = {}) {
   }
 }
 
-// Simulate earlier collapses so the isle's rim is already eaten back.
+// Simulate earlier collapses so the isle's rim is already eaten back. Returns every block
+// that went over the edge, so a staged shot can hang the rubble in the air.
 function dropRings(game, count) {
+  const removed = [];
   for (let i = 0; i < count; i += 1) {
     const ring = game.collapse.ring;
     if (ring < 2) break;
-    game.collapse.dropRing(ring);
+    removed.push(...game.collapse.dropRing(ring));
     game.collapse.ring -= 1;
     game.collapse.dropped += 1;
   }
   game.rebuildVoxels();
+  return removed;
 }
 
 function yawToward(from, to) {
@@ -130,6 +133,72 @@ function shotBuild(game) {
   refreshHud(game);
 }
 
+// The cover: the twist caught mid-fall. Rings are already gone, the next ring is inside its
+// warning window, a half-laid bridge runs out over the void and the dropped rubble hangs
+// below the eaten rim. The camera is first person, so the held bridge block is in frame.
+function shotCollapse(game) {
+  game.startRun();
+  const removed = dropRings(game, 5);
+  game.collapse.ring = 8;
+  game.collapse.timer = 2.4;
+  game.collapse.warned = true;
+  game.syncDanger(0);
+
+  // A bridge that stops short of the islet: the run is still being built.
+  layBridge(game.world, { x: 46, y: 21, z: 43 }, { x: 60, y: 22, z: 47 }, { gapStart: 0.84, gapEnd: 1.0 });
+  game.rebuildVoxels();
+
+  game.collected = 3;
+  game.placed = 26;
+  game.elapsed = 112;
+  game.inventory.bridge = 17;
+  game.inventory.stone = 9;
+  game.heldBlock = 'bridge';
+  game.hud.select('bridge');
+  game.hand.setBlock(3);
+
+  // Rubble from the rings that just fell: a curtain of chunks from the eaten lip down
+  // toward the void, held mid-air because a staged shot advances no simulation time.
+  game.crumbs.clear();
+  const near = removed.filter((cell) => Math.hypot(cell.x - 40, cell.z - 40) <= 10.2);
+  game.crumbs.cascade(near, 9, { depth: 8, scale: 1.5 });
+
+  // Wide enough to read the whole twist in one glance: the chewed isle and its red warning
+  // ring on the left, the half-laid bridge and crystals on the right, the fall between.
+  game.hand.setVisible(false);
+  game.stage.camera.position.set(64.5, 27.5, 62);
+  game.stage.camera.lookAt(44.5, 16.5, 41);
+  refreshHud(game);
+  game.frozen = true;
+}
+
+// The fail state with the run's real numbers: the void loss the player can actually hit.
+function shotLost(game) {
+  game.startRun();
+  dropRings(game, 8);
+  game.collected = 3;
+  game.placed = 29;
+  game.elapsed = 102;
+  game.mode = 'lost';
+  game.time = 0;
+  game.hand.setVisible(false);
+  game.hud.setVisible(false);
+  game.selectionBox.visible = false;
+  game.dangerRing.visible = false;
+  game.overlays.showEnd({
+    won: false,
+    reason: 'You stepped off the bridge and the sky took you.',
+    crystals: game.collected,
+    crystalTotal: CRYSTAL_TOTAL,
+    placed: game.placed,
+    elapsed: game.elapsed,
+    integrity: game.world.integrity(),
+    score: game.score(),
+  });
+  game.updateEndCamera(0);
+  game.frozen = true;
+}
+
 // The win screen, with the run's real numbers filled in.
 function shotEnd(game) {
   game.startRun();
@@ -166,6 +235,12 @@ export function prepareShot(game, kind) {
     case 'build':
       shotBuild(game);
       break;
+    case 'collapse':
+      shotCollapse(game);
+      break;
+    case 'lost':
+      shotLost(game);
+      break;
     case 'end':
     case 'win':
       shotEnd(game);
@@ -177,6 +252,6 @@ export function prepareShot(game, kind) {
   return { kind, clock: formatClock(game.elapsed) };
 }
 
-export const SHOT_KINDS = ['start', 'play', 'build', 'end'];
+export const SHOT_KINDS = ['collapse', 'start', 'play', 'lost', 'build', 'end'];
 export const SHOT_SELECTABLE = PLACEABLE;
 export const SHOT_ISLE = ISLE;

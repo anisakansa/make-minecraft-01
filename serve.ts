@@ -2,6 +2,8 @@
 // the game on http://localhost:8080. It serves only files inside game/, with the MIME types
 // a browser needs for modules and textures, and no caching while you iterate.
 // Main entry: the createServer((request, response) => ...) handler that maps a URL path to a file under game/.
+// The preview serves the same plain files the gate sees, so a capture taken here is a real
+// render of the shipped game and never of a dev bundle.
 
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';

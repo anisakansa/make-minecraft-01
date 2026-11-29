@@ -3,6 +3,8 @@
 // carried in the URL, so the same seed always produces the same isles. No Math.random,
 // no clock, so screenshots and replays stay reproducible.
 // Key export: createRng(seedText) — with hashSeed(), mulberry32() and valueNoise2D() underneath.
+// The seed is the only input, so the same URL always produces the same isle, islets and
+// scars, which is what makes a staged screenshot reproducible.
 
 export function hashSeed(text) {
   let h = 2166136261 >>> 0;

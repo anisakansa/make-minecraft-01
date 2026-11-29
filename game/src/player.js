@@ -2,6 +2,8 @@
 // First-person physics: a small AABB against the voxel grid, walked one axis at a time so
 // sliding along walls and landing on edges stays smooth. Falling past the void depth is a loss.
 // Key export: class Player — step(dt, input) physics plus eyePosition() and forwardVector().
+// Falling below voidDepth is the fail state; the collapse never teleports or traps the
+// player, it only removes ground, so a bridge built in time is a real escape.
 
 import * as THREE from 'three';
 import { PLAYER } from './config.js';

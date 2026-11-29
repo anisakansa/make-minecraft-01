@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { BLOCK_DEFS } from './blocks.js';
 
-const MAX_CRUMBS = 320;
+const MAX_CRUMBS = 720;
 
 const CRUMB_COLORS = {
   1: 0x5d8f45,
@@ -20,7 +20,9 @@ export class Crumbs {
   constructor(scene) {
     this.mesh = new THREE.InstancedMesh(
       new THREE.BoxGeometry(0.16, 0.16, 0.16),
-      new THREE.MeshBasicMaterial({ vertexColors: true }),
+      // instanceColor supplies each crumb's dirt/stone tint; vertexColors would ask for a
+      // per-vertex color attribute the box does not have and render every crumb black.
+      new THREE.MeshBasicMaterial({}),
       MAX_CRUMBS,
     );
     this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -59,6 +61,35 @@ export class Crumbs {
   // A block's worth of crumbs when a block is mined or a ring drops.
   burstAt(x, y, z, blockId, count = 7) {
     this.spawn(x, y, z, blockId, count, 3.0, 3.0);
+  }
+
+  // A whole ring going over the edge: three chunks per block, thrown down and outward so
+  // the collapse reads as falling rubble rather than blocks blinking out. depth > 0 drops
+  // the debris further below the rim, which a frozen staged shot uses to hold the mid-air
+  // moment for the camera.
+  cascade(cells, ring = 1, { depth = 0, scale = 1 } = {}) {
+    const stride = Math.max(1, Math.ceil(cells.length / 300));
+    for (let i = 0; i < cells.length; i += stride) {
+      const cell = cells[i];
+      // Mostly the isle's grey underside stone, with the occasional sod chunk and plank.
+      const palette = [0x555b66, 0x464c56, 0x5f6672, 0x4a6f37];
+      for (let k = 0; k < 3; k += 1) {
+        if (this.items.length >= MAX_CRUMBS) this.items.shift();
+        const drop = ((i * 7 + k * 31) % 100) / 100;
+        this.items.push({
+          x: cell.x + 0.15 + (((i * 37 + k * 61) % 100) / 100) * 0.8,
+          y: cell.y + 0.2 + (((i * 13 + k * 29) % 100) / 100) * 0.7 - drop * depth,
+          z: cell.z + 0.15 + (((i * 53 + k * 19) % 100) / 100) * 0.9,
+          vx: (drop - 0.5) * 2.2,
+          vy: -2.6 - ((i + k) % 5) * 0.8,
+          vz: ((((i * 11 + k * 23) % 100) / 100) - 0.5) * 2.2,
+          life: 1.1 + ((i * 11) % 45) / 100,
+          color: palette[(i + k * 3) % palette.length],
+          size: (1.05 + ((i * 17 + k * 7) % 70) / 100) * scale,
+        });
+      }
+    }
+    this.writeMatrices();
   }
 
   update(dt) {

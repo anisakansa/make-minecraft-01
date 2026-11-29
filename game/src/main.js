@@ -3,6 +3,8 @@
 // loop. A ?shot=... page advances no simulation and raises window.__shotReady after a few
 // frames, so a headless browser can capture the scene deterministically.
 // Main entry: the frame(now) loop kicked off by requestAnimationFrame after new Game(canvas, seed).
+// A staged shot passes dt 0 to Game.update, so the collapse clock, crystal bob and particles
+// all stay exactly where prepareShot placed them while the capture harness reads pixels.
 
 import { Game } from './game.js';
 import { prepareShot } from './shots.js';

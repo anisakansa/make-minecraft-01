@@ -1,4 +1,4 @@
-<!-- Skyfall Isles — page shell, UI markup, overlays and hotbar. -->
+<!-- Skyfall Isles — page shell, HUD markup, overlays and hotbar for the crumbling-isle sandbox. -->
 <!-- Main contract: #world canvas plus #hud, #hotbar and the #screen-* overlays that hud.js/overlays.js bind to. -->
 <!doctype html>
 <html lang="en">
@@ -28,6 +28,7 @@
         <span id="crystal-count">0/6</span>
         <span id="crystal-pips"></span>
       </div>
+      <div class="goal-line">Collect all six to win the run</div>
     </div>
     <div class="panel">
       <div class="hud-label">Isle integrity</div>
@@ -56,7 +57,7 @@
 
   <div class="hud-bottom">
     <div id="hotbar"></div>
-    <div class="selected"><span id="selected-name">Stone</span> selected</div>
+    <div class="selected"><span id="selected-name">Stone</span> selected<span class="hint">LMB mine · RMB build</span></div>
   </div>
 </div>
 

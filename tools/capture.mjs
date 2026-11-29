@@ -5,7 +5,17 @@ import { chromium } from '/tmp/pw2/node_modules/playwright/index.mjs';
 import { writeFileSync } from 'node:fs';
 
 const shots = process.argv.slice(2);
-const targets = shots.length ? shots : ['start', 'play', 'build', 'end'];
+const targets = shots.length ? shots : ['collapse', 'start', 'play', 'lost'];
+// File names sort the way the cover must read: the mid-collapse moment first, then title,
+// play and the fail screen. The dossier orders screenshots by name, and the first is cover.
+const SHOT_FILES = {
+  collapse: '01-collapse.jpg',
+  start: '02-title.jpg',
+  play: '03-play.jpg',
+  lost: '04-lost.jpg',
+  build: 'build.jpg',
+  end: 'end.jpg',
+};
 const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader', '--no-sandbox', '--no-proxy-server', '--proxy-bypass-list=*'],
 });
@@ -43,7 +53,8 @@ for (const shot of targets) {
     };
   });
   const quality = shot === 'start' ? 88 : 84;
-  await page.screenshot({ path: `screenshots/${shot}.jpg`, type: 'jpeg', quality, timeout: 90000 });
+  const file = SHOT_FILES[shot] ?? `${shot}.jpg`;
+  await page.screenshot({ path: `screenshots/${file}`, type: 'jpeg', quality, timeout: 90000 });
   writeFileSync(`/tmp/shot-${shot}.json`, JSON.stringify(info, null, 2));
   console.log(shot, JSON.stringify(info));
 }

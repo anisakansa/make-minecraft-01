@@ -5,10 +5,19 @@
 # Skyfall Isles — Make Minecraft (with a twist!)
 
 A 3D voxel sandbox in the browser with one twist: the floating island
-collapses ring by ring from the edge on a timer. Mine and place blocks,
-bridge out to islets to survive, and collect 6 sky crystals to win — fall
-into the void and you lose. Title screen, HUD (crystals x/6, blocks placed,
-island integrity %, collapse countdown), win/lose screens, restart with R.
+collapses ring by ring from the edge on a timer, and every ring goes over
+the edge as falling rubble. Mine and place blocks, bridge out to islets to
+survive, and collect 6 sky crystals to win — fall into the void and you
+lose. Title screen, HUD (crystals x/6 with pips, blocks placed, score,
+island integrity %, ring countdown), win/lose screens with real run stats,
+restart with R.
+
+## Screenshots
+
+`screenshots/` holds four real captures from `tools/capture.mjs`: the cover
+is the twist mid-collapse (eaten rim, red warning ring, rubble below, a
+half-laid bridge and crystals), then the title, first-person play, and the
+void-loss screen. Each is a render of the game's own code at 1280×800.
 
 ## Run it
 

@@ -1,6 +1,7 @@
 // Skyfall Isles — block kinds, atlas tiles and break drops.
 // The handful of block kinds in Skyfall Isles. Each one names an atlas tile for its top,
-// side and bottom face, whether it is solid, and what breaking it hands back.
+// side and bottom face, whether it is solid, and what breaking it hands back. Bridge is the
+// fast, cheap block the player spends on reach; the isle's stone is the slower fallback.
 // Key exports: BLOCK/BLOCK_DEFS with the blockDef(id) and isSolid(id) lookups.
 
 export const AIR = 0;
@@ -22,7 +23,7 @@ export const BLOCK_DEFS = {
   [BLOCK.CRYSTAL]: { id: 'crystal', label: 'Crystal', tiles: [5, 5, 5], solid: true, drop: 'crystal', glow: true },
 };
 
-// Which hotbar slot places which block id.
+// Which hotbar slot places which block id (the four tiles the player can hold).
 export const PLACEABLE = {
   stone: BLOCK.STONE,
   bridge: BLOCK.BRIDGE,

@@ -25,6 +25,9 @@ export const ISLETS = [
 // Crystals per islet, in the same order as ISLETS. Six in total to win.
 export const CRYSTALS_PER_ISLET = [2, 1, 1, 2];
 
+// Pacing was checked with tools/playtest.mjs: the first ring gives 24 s to learn the bridge,
+// then the interval shrinks toward 10.5 s, so a full six-crystal clear needs building, not
+// waiting. The six crystals sit on four islets, two of them across the widest gap.
 export const COLLAPSE = {
   firstDelay: 24,     // seconds of grace before the first ring goes
   interval: 16,       // seconds between rings, shrinking a little each time

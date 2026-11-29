@@ -58,6 +58,9 @@ export class Hand {
     camera.add(this.mesh);
     this.visible = true;
     this.swing = 0;
+    // Advanced by the frame's dt, never by the wall clock, so the bob is deterministic and
+    // staged screenshots of the first-person view do not jitter between captures.
+    this.clock = 0;
   }
 
   setBlock(blockId) {
@@ -78,8 +81,9 @@ export class Hand {
   }
 
   update(dt, moving) {
+    this.clock += dt;
     this.swing = Math.max(0, this.swing - dt * 4.2);
-    const bob = moving ? Math.sin(performance.now() * 0.008) * 0.009 : 0;
+    const bob = moving ? Math.sin(this.clock * 8) * 0.009 : 0;
     const lift = Math.sin(this.swing * Math.PI) * 0.05;
     this.mesh.position.set(0.52 + bob, -0.38 - lift + bob * 0.4, -0.9 + lift * 0.6);
     this.mesh.rotation.z = 0.05 + this.swing * 0.2;

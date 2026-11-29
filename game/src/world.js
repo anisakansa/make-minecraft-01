@@ -2,6 +2,8 @@
 // The voxel world: fixed-size grid storage plus the deterministic generation of one
 // floating isle (tagged by collapse ring) and the islets around it that never crumble.
 // Key export: class VoxelWorld — get/set/clear/solid storage plus generate() and integrity().
+// Isle blocks carry a collapse ring (1 = centre, 13 = rim); islet blocks and anything the
+// player places carry ring 0, which is why a bridge can outlive the ground it left.
 
 import { WORLD, ISLE, ISLETS } from './config.js';
 import { AIR, BLOCK } from './blocks.js';

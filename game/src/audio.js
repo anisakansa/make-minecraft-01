@@ -1,6 +1,8 @@
 // Skyfall Isles — synthesized WebAudio sound effects and ambience.
 // All sound is synthesized on the spot with WebAudio: filtered noise for stone, a woody
 // knock for bridging, chimes for crystals, a low rumble for the collapse. No audio files.
+// The collapse layers a timber crack, a 1.5 s falling rumble and a sub tone so the ring
+// drop reads as a disaster rather than a UI beep.
 // Key export: class SoundRack — the WebAudio sound board created once and fired by Game.
 
 export class SoundRack {
@@ -115,7 +117,7 @@ export class SoundRack {
 
   collapse() {
     this.crack();
-    this.noiseBurst({ duration: 1.5, freq: 320, q: 0.6, gain: 0.42, slide: -240, type: 'lowpass' });
+    this.noiseBurst({ duration: 1.5, freq: 320, q: 0.6, gain: 0.48, slide: -240, type: 'lowpass' });
     this.tone({ freq: 92, duration: 1.2, gain: 0.24, type: 'sine', glide: 42 });
     this.tone({ freq: 148, duration: 0.7, gain: 0.12, type: 'triangle', glide: 70, delay: 0.1 });
   }

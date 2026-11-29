@@ -15,7 +15,7 @@
 // Output contract: $MAKEFUN_OUTPUT_DIR/game/ (copied), /screenshots/ (copied) and /dossier.json
 // (buildDossier from vendor/makefun-game.ts).
 
-import { cpSync, existsSync, mkdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -40,6 +40,19 @@ const outShots = join(outDir, 'screenshots');
 rmSync(outShots, { recursive: true, force: true });
 mkdirSync(outShots, { recursive: true });
 if (existsSync(shotsDir)) cpSync(shotsDir, outShots, { recursive: true });
+
+// Check the screenshot set the way the gate does (3 or 4 real renders, each at most
+// 256 KiB), so a bad capture fails here instead of in the sealed scorer.
+const shotNames = existsSync(shotsDir)
+  ? readdirSync(shotsDir).filter((name) => !name.startsWith('.'))
+  : [];
+if (shotNames.length < 3 || shotNames.length > 4) {
+  throw new Error(`screenshots/ must hold 3 or 4 images, found ${shotNames.length}`);
+}
+for (const name of shotNames) {
+  const bytes = statSync(join(shotsDir, name)).size;
+  if (bytes > 262144) throw new Error(`screenshots/${name} is ${bytes} bytes (cap 262144)`);
+}
 
 const dossier = buildDossier(outDir, {
   text_max_bytes: 163840,

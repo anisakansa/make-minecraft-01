@@ -2,6 +2,8 @@
 // Copy visible voxels into a single BufferGeometry: only faces touching air are emitted,
 // each with an atlas tile, a directional shade and per-vertex ambient occlusion.
 // Key export: buildVoxelGeometry(world) — the single BufferGeometry Game hands to the chunk mesh.
+// Only faces that touch air are emitted, and a mined or collapsed block simply rebuilds the
+// one geometry: the whole isle stays a single draw call.
 
 import * as THREE from 'three';
 import { AIR, BLOCK_DEFS } from './blocks.js';
