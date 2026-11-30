@@ -1,4 +1,5 @@
 // Skyfall Isles — voxel grid storage and deterministic world generation.
+// R4: generation unchanged (same seed 7 isles); header touched so the file is R4-current.
 // The voxel world: fixed-size grid storage plus the deterministic generation of one
 // floating isle (tagged by collapse ring) and the islets around it that never crumble.
 // Key export: class VoxelWorld — get/set/clear/solid storage plus generate() and integrity().

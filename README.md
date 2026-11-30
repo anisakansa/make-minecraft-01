@@ -15,9 +15,15 @@ restart with R.
 ## Screenshots
 
 `screenshots/` holds four real captures from `tools/capture.mjs`: the cover
-is the twist mid-collapse (eaten rim, red warning ring, rubble below, a
-half-laid bridge and crystals), then the title, first-person play, and the
-void-loss screen. Each is a render of the game's own code at 1280×800.
+is the twist mid-collapse (eaten rim, red warning wall, big rubble chunks, a
+finished bridge and beamed crystals, 5/6 banked), then the title, first-person
+play (bridge, crystal beam and held block in frame), and the win screen
+(SKY RECLAIMED, 6/6). Each is a render of the game's own code at 1280×800.
+
+Round 4 (final, 30 Nov): the danger ring is a glowing curtain wall plus a thin
+ground line (the old flat annulus read as a red stripe in first person), the
+crystals are bigger with sky beams, the held block is visible, and the cover
+shows more of the run than round 3 did.
 
 ## Run it
 

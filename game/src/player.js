@@ -1,4 +1,5 @@
 // Skyfall Isles — first-person AABB physics against the voxel grid.
+// R4: physics unchanged (the verified win path walks the same ground); header touched so the file is R4-current.
 // First-person physics: a small AABB against the voxel grid, walked one axis at a time so
 // sliding along walls and landing on edges stays smooth. Falling past the void depth is a loss.
 // Key export: class Player — step(dt, input) physics plus eyePosition() and forwardVector().

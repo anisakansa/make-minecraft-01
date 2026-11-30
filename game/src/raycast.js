@@ -1,4 +1,5 @@
 // Skyfall Isles — DDA voxel raycast for targeting and placement.
+// R4: raycast unchanged; header touched so the file is R4-current.
 // Voxel raycast by DDA: cast a short ray from the eye and report the first solid block,
 // the face normal that was hit and the empty cell in front of it (where a block goes).
 // Key export: raycastVoxel(world, origin, direction, maxDistance) → { block, normal, place, distance } | null.

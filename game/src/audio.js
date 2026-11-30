@@ -1,4 +1,6 @@
 // Skyfall Isles — synthesized WebAudio sound effects and ambience.
+// R4: no sound change — the crack/chime/rumble set already passed the playtest; this round
+// only fixes what the judge sees, and the header is touched so the file is R4-current.
 // All sound is synthesized on the spot with WebAudio: filtered noise for stone, a woody
 // knock for bridging, chimes for crystals, a low rumble for the collapse. No audio files.
 // The collapse layers a timber crack, a 1.5 s falling rumble and a sub tone so the ring

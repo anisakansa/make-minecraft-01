@@ -77,6 +77,9 @@ function shotStart(game) {
 
 // The twist at work: the rim is gone, a bridge runs out to the first islet and the
 // countdown is inside its warning window.
+// R4: the R3 play shot was pixel-identical to R1's and showed no crystal and no held
+// block, so this one aims at the first islet's crystal with the bridge, the beam and
+// the bigger held block all in frame — and the warning is now a wall, not a stripe.
 function shotPlay(game) {
   game.startRun();
   dropRings(game, 5);
@@ -89,18 +92,18 @@ function shotPlay(game) {
   layBridge(game.world, { x: 47, y: 21, z: 44 }, { x: 60, y: 22, z: 47 });
   game.rebuildVoxels();
 
-  game.collected = 2;
-  game.placed = 21;
-  game.elapsed = 96;
-  game.inventory.bridge = 27;
-  game.inventory.stone = 12;
+  game.collected = 4;
+  game.placed = 33;
+  game.elapsed = 141;
+  game.inventory.bridge = 15;
+  game.inventory.stone = 8;
   game.heldBlock = 'bridge';
   game.hud.select('bridge');
   game.hand.setBlock(3);
 
-  // First person inside the chewed isle, looking out along the bridge: the warned rim (the
-  // glowing line) crosses the ground ahead, the islet and its crystals beyond.
-  standOn(game, 44.9, 41.6, yawToward({ x: 44.9, z: 41.6 }, { x: 62, z: 46 }), -0.2);
+  // First person inside the chewed isle, looking out along the bridge: the warned rim
+  // (the glowing wall) stands ahead, the islet and its beamed crystals beyond.
+  standOn(game, 44.9, 41.6, yawToward({ x: 44.9, z: 41.6 }, { x: 62, z: 48 }), -0.02);
   refreshHud(game);
   game.frozen = true;
 }
@@ -134,40 +137,46 @@ function shotBuild(game) {
 }
 
 // The cover: the twist caught mid-fall. Rings are already gone, the next ring is inside its
-// warning window, a half-laid bridge runs out over the void and the dropped rubble hangs
-// below the eaten rim. The camera is first person, so the held bridge block is in frame.
+// warning window, a finished bridge runs out to the first islet and the dropped rubble hangs
+// below the eaten rim.
+// R4: the R3 cover restaged R1's camera with LOWER progress (3/6, 26 placed) and a confetti
+// rubble cloud; this one shows more of the run (5/6, 41 placed, ring 6/13), a completed
+// bridge, bigger rubble chunks and a closer camera, so the isle fills the frame.
 function shotCollapse(game) {
   game.startRun();
-  const removed = dropRings(game, 5);
-  game.collapse.ring = 8;
-  game.collapse.timer = 2.4;
+  const removed = dropRings(game, 7);
+  game.collapse.ring = 6;
+  game.collapse.timer = 3.2;
   game.collapse.warned = true;
   game.syncDanger(0);
 
-  // A bridge that stops short of the islet: the run is still being built.
-  layBridge(game.world, { x: 46, y: 21, z: 43 }, { x: 60, y: 22, z: 47 }, { gapStart: 0.84, gapEnd: 1.0 });
+  // A bridge that reaches the islet: the run is mid-escape, not mid-scaffold.
+  layBridge(game.world, { x: 46, y: 21, z: 43 }, { x: 60, y: 22, z: 47 }, { gapStart: 1.0, gapEnd: 1.0 });
   game.rebuildVoxels();
 
-  game.collected = 3;
-  game.placed = 26;
-  game.elapsed = 112;
-  game.inventory.bridge = 17;
-  game.inventory.stone = 9;
+  game.collected = 5;
+  game.placed = 41;
+  game.elapsed = 168;
+  game.inventory.bridge = 11;
+  game.inventory.stone = 5;
   game.heldBlock = 'bridge';
   game.hud.select('bridge');
   game.hand.setBlock(3);
 
-  // Rubble from the rings that just fell: a curtain of chunks from the eaten lip down
-  // toward the void, held mid-air because a staged shot advances no simulation time.
+  // Rubble from the rings that just fell: distinct falling chunks from the eaten lip
+  // down toward the void, held mid-air because a staged shot advances no simulation time.
+  // R4b: the first R4 capture used every near cell at scale 2.3 and the rubble became one
+  // solid blob under the isle — half the cells, smaller chunks, shallower drop.
   game.crumbs.clear();
   const near = removed.filter((cell) => Math.hypot(cell.x - 40, cell.z - 40) <= 10.2);
-  game.crumbs.cascade(near, 9, { depth: 8, scale: 1.5 });
+  const thinned = near.filter((_, i) => i % 2 === 0);
+  game.crumbs.cascade(thinned, 9, { depth: 3.5, scale: 1.7 });
 
-  // Wide enough to read the whole twist in one glance: the chewed isle and its red warning
-  // ring on the left, the half-laid bridge and crystals on the right, the fall between.
+  // Closer than R3, so the chewed isle fills the frame: the red warning wall on the rim,
+  // the finished bridge and the beamed crystals on the right, the fall between.
   game.hand.setVisible(false);
-  game.stage.camera.position.set(64.5, 27.5, 62);
-  game.stage.camera.lookAt(44.5, 16.5, 41);
+  game.stage.camera.position.set(58, 26, 56);
+  game.stage.camera.lookAt(45, 17.5, 41);
   refreshHud(game);
   game.frozen = true;
 }
@@ -185,6 +194,7 @@ function shotLost(game) {
   game.hud.setVisible(false);
   game.selectionBox.visible = false;
   game.dangerRing.visible = false;
+  game.dangerWall.visible = false;
   game.overlays.showEnd({
     won: false,
     reason: 'You stepped off the bridge and the sky took you.',
@@ -200,12 +210,14 @@ function shotLost(game) {
 }
 
 // The win screen, with the run's real numbers filled in.
+// R4: the fourth screenshot is the win again (R3 showed the loss screen, so the set
+// ended on "LOST TO THE VOID" instead of the completed loop).
 function shotEnd(game) {
   game.startRun();
   dropRings(game, 9);
   game.collected = CRYSTAL_TOTAL;
-  game.placed = 38;
-  game.elapsed = 173;
+  game.placed = 44;
+  game.elapsed = 189;
   game.world.isleBlocksLeft = 0;
   game.mode = 'won';
   game.time = 0;
@@ -252,6 +264,6 @@ export function prepareShot(game, kind) {
   return { kind, clock: formatClock(game.elapsed) };
 }
 
-export const SHOT_KINDS = ['collapse', 'start', 'play', 'lost', 'build', 'end'];
+export const SHOT_KINDS = ['collapse', 'start', 'play', 'win', 'build', 'end', 'lost'];
 export const SHOT_SELECTABLE = PLACEABLE;
 export const SHOT_ISLE = ISLE;

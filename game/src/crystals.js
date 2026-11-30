@@ -36,9 +36,12 @@ export class CrystalField {
     scene.add(this.group);
     this.shards = [];
 
-    const coreGeometry = new THREE.OctahedronGeometry(0.3, 0);
-    const shellGeometry = new THREE.OctahedronGeometry(0.5, 0);
-    const ringGeometry = new THREE.TorusGeometry(0.62, 0.03, 6, 24);
+    const coreGeometry = new THREE.OctahedronGeometry(0.42, 0);
+    const shellGeometry = new THREE.OctahedronGeometry(0.66, 0);
+    const ringGeometry = new THREE.TorusGeometry(0.8, 0.04, 6, 24);
+    // R4: a thin sky beam above each shard, so a crystal reads from across the void in
+    // the cover shot instead of vanishing into a 0.3-block speck at twenty blocks.
+    const beamGeometry = new THREE.CylinderGeometry(0.07, 0.24, 7, 8, 1, true);
 
     for (const spot of crystalSpots()) {
       const holder = new THREE.Group();
@@ -64,10 +67,18 @@ export class CrystalField {
         depthWrite: false,
       }));
       halo.rotation.x = Math.PI * 0.5;
-      holder.add(core, shell, halo);
+      const beam = new THREE.Mesh(beamGeometry, new THREE.MeshBasicMaterial({
+        color: 0xb79aff,
+        transparent: true,
+        opacity: 0.2,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }));
+      beam.position.y = 3.4;
+      holder.add(core, shell, halo, beam);
       this.group.add(holder);
 
-      this.shards.push({ holder, core, shell, halo, spot, collected: false, phase: spot.x * 0.6 + spot.z });
+      this.shards.push({ holder, core, shell, halo, beam, spot, collected: false, phase: spot.x * 0.6 + spot.z });
     }
   }
 
@@ -89,6 +100,7 @@ export class CrystalField {
       shard.shell.rotation.y -= dt * 0.8;
       shard.halo.rotation.z += dt * 1.1;
       shard.halo.scale.setScalar(1 + Math.sin(time * 2.4 + shard.phase) * 0.06);
+      shard.beam.material.opacity = 0.16 + Math.sin(time * 2.4 + shard.phase) * 0.05;
 
       const dx = shard.holder.position.x - playerPosition.x;
       const dy = shard.holder.position.y - playerPosition.y;

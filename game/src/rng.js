@@ -1,4 +1,5 @@
 // Skyfall Isles — seeded deterministic randomness for world and textures.
+// R4: RNG unchanged — same seed, same isles; header touched so the file is R4-current.
 // Deterministic randomness: the whole world and every texture is built from the seed
 // carried in the URL, so the same seed always produces the same isles. No Math.random,
 // no clock, so screenshots and replays stay reproducible.

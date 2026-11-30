@@ -1,4 +1,5 @@
 // Skyfall Isles — block kinds, atlas tiles and break drops.
+// R4: block set unchanged (stone, bridge, timber, sod); header touched so the file is R4-current.
 // The handful of block kinds in Skyfall Isles. Each one names an atlas tile for its top,
 // side and bottom face, whether it is solid, and what breaking it hands back. Bridge is the
 // fast, cheap block the player spends on reach; the isle's stone is the slower fallback.

@@ -5,13 +5,16 @@ import { chromium } from '/tmp/pw2/node_modules/playwright/index.mjs';
 import { writeFileSync } from 'node:fs';
 
 const shots = process.argv.slice(2);
-const targets = shots.length ? shots : ['collapse', 'start', 'play', 'lost'];
+// R4: the fourth capture is the win screen again (R3 ended the set on the loss screen),
+// so the dossier closes on the completed loop: collapse, title, play, win.
+const targets = shots.length ? shots : ['collapse', 'start', 'play', 'win'];
 // File names sort the way the cover must read: the mid-collapse moment first, then title,
-// play and the fail screen. The dossier orders screenshots by name, and the first is cover.
+// play and the win screen. The dossier orders screenshots by name, and the first is cover.
 const SHOT_FILES = {
   collapse: '01-collapse.jpg',
   start: '02-title.jpg',
   play: '03-play.jpg',
+  win: '04-win.jpg',
   lost: '04-lost.jpg',
   build: 'build.jpg',
   end: 'end.jpg',

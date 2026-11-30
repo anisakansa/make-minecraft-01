@@ -1,6 +1,7 @@
 // Skyfall Isles — local preview server for game/ (Node 22, standard library only): `node serve.ts` opens
 // the game on http://localhost:8080. It serves only files inside game/, with the MIME types
 // a browser needs for modules and textures, and no caching while you iterate.
+// R4: startup now prints the staged-shot URLs too, so a capture run is one paste away.
 // Main entry: the createServer((request, response) => ...) handler that maps a URL path to a file under game/.
 // The preview serves the same plain files the gate sees, so a capture taken here is a real
 // render of the shipped game and never of a dev bundle.
@@ -63,4 +64,5 @@ createServer((request, response) => {
   createReadStream(file).pipe(response);
 }).listen(port, '127.0.0.1', () => {
   console.log(`Skyfall Isles is on http://localhost:${port}`);
+  console.log(`staged shots: http://localhost:${port}/?shot=collapse&seed=7 (also start, play, win)`);
 });

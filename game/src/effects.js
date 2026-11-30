@@ -1,4 +1,6 @@
 // Skyfall Isles — pooled particle crumbs and screen flashes.
+// R4: the cascade is unchanged, but the cover shot now asks it for bigger chunks
+// (scale 2.3, depth 5) so the falling ring reads as rubble, not confetti.
 // Crumbs: a small pool of instanced cubes that fly out of broken blocks and falling rings,
 // then drop into the void. Also owns the short screen flashes for hits and damage.
 // Key exports: class Crumbs (the particle pool) and flash(kind) for the screen flashes.

@@ -1,4 +1,5 @@
 // Skyfall Isles — title, pause and end screen switching.
+// R4: overlays unchanged; the win screen they fill is the fourth screenshot again (see shots.js).
 // Title, pause and end screens: shows the right overlay, fills the end screen's run
 // summary and reports which button the player pressed. All copy lives in index.html.
 // Key exports: class Overlays (show/showEnd/hide) and formatClock(seconds).

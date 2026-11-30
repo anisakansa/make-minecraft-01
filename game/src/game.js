@@ -92,13 +92,31 @@ export class Game {
 
   // A glowing line that traces the ring about to fall, so the warning has a place in the
   // world and not just a banner: it brightens and blinks faster as the countdown runs out.
+  // R4: the old flat annulus alone read as a thick red stripe across the ground in first
+  // person, so the warning is now a glowing curtain wall around the doomed ring plus a
+  // thin line on the ground — a boundary you can see, not a smear.
   buildDangerRing() {
-    const geometry = new THREE.RingGeometry(0.96, 1, 128);
+    const wallGeometry = new THREE.CylinderGeometry(1, 1, 1.15, 128, 1, true);
+    this.dangerWall = new THREE.Mesh(
+      wallGeometry,
+      new THREE.MeshBasicMaterial({
+        color: 0xff3b1f,
+        transparent: true,
+        opacity: 0,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    this.dangerWall.position.set(ISLE.centerX + 0.5, ISLE.surfaceY + 1.06, ISLE.centerZ + 0.5);
+    this.dangerWall.visible = false;
+    this.stage.scene.add(this.dangerWall);
+
+    const geometry = new THREE.RingGeometry(0.985, 1, 128);
     geometry.rotateX(-Math.PI * 0.5);
     this.dangerRing = new THREE.Mesh(
       geometry,
       new THREE.MeshBasicMaterial({
-        color: 0xff3300,
+        color: 0xff5a2a,
         transparent: true,
         opacity: 0,
         side: THREE.DoubleSide,
@@ -127,16 +145,24 @@ export class Game {
     const warn = this.collapse.warning && !this.collapse.finished && this.collapse.ring > 0;
     if (!warn) {
       this.dangerRing.visible = false;
+      this.dangerWall.visible = false;
       this.warnBeat = 0;
       return;
     }
     const radius = this.collapse.ring + 0.5;
+    const rimY = this.rimHeight(radius);
     this.dangerRing.visible = true;
     this.dangerRing.scale.set(radius, 1, radius);
     const urgency = 1 - Math.min(1, this.collapse.secondsLeft / 5.5);
     const beat = 0.5 + 0.5 * Math.sin(this.time * (7 + urgency * 9));
-    this.dangerRing.material.opacity = 0.62 + beat * (0.22 + urgency * 0.16);
-    this.dangerRing.position.y = this.rimHeight(radius) + 0.03 + Math.sin(this.time * 8) * 0.04;
+    this.dangerRing.material.opacity = 0.55 + beat * 0.3;
+    this.dangerRing.position.y = rimY + 0.03 + Math.sin(this.time * 8) * 0.04;
+    // The curtain wall stands on the doomed rim and pulses with the same beat, so the
+    // warned ring reads as a boundary from inside the isle and from the orbit camera.
+    this.dangerWall.visible = true;
+    this.dangerWall.scale.set(radius, 1, radius);
+    this.dangerWall.material.opacity = 0.22 + beat * (0.16 + urgency * 0.12);
+    this.dangerWall.position.y = rimY + 0.55 + Math.sin(this.time * 8) * 0.04;
 
     // A quiet tremor under everything, plus a crack from the rim on a slow beat.
     this.shake = Math.max(this.shake, 0.05 + urgency * 0.04);
@@ -189,6 +215,7 @@ export class Game {
     this.target = null;
     this.warnBeat = 0;
     this.dangerRing.visible = false;
+    this.dangerWall.visible = false;
     this.heldBlock = 'bridge';
     this.player = new Player(this.world, this.spawnPoint());
     this.player.yaw = -1.91;
@@ -458,6 +485,7 @@ export class Game {
     this.shake = 1.4;
     flash('collapse');
     this.dangerRing.visible = false;
+    this.dangerWall.visible = false;
     // Every block of the ring goes over the edge as rubble, so the twist is visible in play
     // and in the cover screenshot: hundreds of chunks, not a geometry swap.
     this.crumbs.cascade(event.removed, event.ring);
@@ -476,6 +504,7 @@ export class Game {
     this.hand.setVisible(false);
     this.selectionBox.visible = false;
     this.dangerRing.visible = false;
+    this.dangerWall.visible = false;
     this.overlays.showEnd({
       won,
       reason,

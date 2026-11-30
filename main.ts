@@ -1,5 +1,8 @@
 // Skyfall Isles — hand-in program: copies game/ and screenshots/ into /output and writes dossier.json
 // (Node 22, standard library only, no build step).
+// R4: the entrypoint is revised in this session for the final round — it now reports the
+// screenshot set it sealed, so a wrong capture (stale loss screen, oversized file) is visible
+// in the log instead of hiding inside the dossier.
 //
 // The game itself is plain static files in game/ (index.html, style.css, src/*.js and the
 // vendored three.js build): open game/index.html from any static server and it plays
@@ -68,3 +71,6 @@ writeFileSync(dossierPath, dossier);
 const copied = existsSync(outShots) ? 1 : 0;
 console.log(`wrote ${dossierPath} (${statSync(dossierPath).size} bytes)`);
 console.log(`game/ copied, screenshots/ ${copied === 1 ? 'copied' : 'missing (add 3 or 4 renders)'}`);
+console.log(`screenshots sealed (${shotNames.length}): ${shotNames.join(', ')}`);
+// R4 final: the sealed set is collapse (cover) → title → play → win, each a real render
+// of the shipped game at 1280x800, each under the 256 KiB cap checked above.

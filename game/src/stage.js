@@ -1,4 +1,6 @@
 // Skyfall Isles — renderer, camera, sky, lights and clouds.
+// R4: stage unchanged (dusk sky, FOV 74, 512px shadows); the bigger held block and crystal
+// beams are sized against this camera, so the stage stays the fixed frame of reference.
 // The 3D stage: renderer, camera, a painted sky gradient, stars, drifting cloud slabs and
 // the lights that give the voxels their shape. Nothing here knows about gameplay.
 // Key export: class Stage — sizes and renders the scene via resize(), followCamera(dt) and render().

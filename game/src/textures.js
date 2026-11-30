@@ -1,4 +1,5 @@
 // Skyfall Isles — procedural canvas atlas painting for block art.
+// R4: atlas unchanged; the bigger held block and crystal beams sample these same tiles.
 // Procedural block art: every tile is painted at load time into a canvas atlas, so the
 // game ships no image files at all. Sixteen-pixel tiles keep the chunky voxel read.
 // Key export: createBlockAtlas() — plus tileUv(tileIndex) for mapping a tile to atlas UVs.

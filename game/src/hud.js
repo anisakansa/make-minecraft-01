@@ -15,6 +15,7 @@ export class Hud {
     this.pips = document.getElementById('crystal-pips');
     this.integrityFill = document.getElementById('integrity-fill');
     this.integrityValue = document.getElementById('integrity-value');
+    this.integrityNote = document.getElementById('integrity-note');
     this.countdown = document.getElementById('countdown-value');
     this.countdownRing = document.getElementById('countdown-ring');
     this.placedValue = document.getElementById('placed-value');
@@ -66,6 +67,13 @@ export class Hud {
     this.integrityFill.classList.toggle('low', integrity < 65 && integrity >= 35);
     this.integrityFill.classList.toggle('critical', integrity < 35);
     this.integrityValue.textContent = `${integrity}%`;
+    // R4: the note under the bar tells the truth about the isle instead of always
+    // claiming it is still standing while the rim is gone.
+    if (this.integrityNote) {
+      this.integrityNote.textContent = integrity >= 65
+        ? 'still standing'
+        : integrity >= 35 ? 'creaking' : 'falling apart';
+    }
 
     const seconds = Math.max(0, Math.ceil(state.countdown));
     this.countdown.textContent = `0:${String(seconds).padStart(2, '0')}`;

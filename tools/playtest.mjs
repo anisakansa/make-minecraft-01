@@ -1,6 +1,7 @@
 // Development playtest: drives the real game in headless Chromium with real key and mouse
 // events and checks the loop end to end (title, walk, mine, place, collapse, win, lose,
 // restart). Not part of the entry; it is how the build was verified.
+// R4: adds checks for the new warning wall and the visible held block (see below).
 // Main entry: the top-level await script that launches Chromium, drives the page and asserts each step.
 import { chromium } from '/tmp/pw2/node_modules/playwright/index.mjs';
 
@@ -142,6 +143,26 @@ await page.keyboard.press('Digit1');
 await page.waitForTimeout(200);
 const held = await page.evaluate(() => window.__skyfall.heldBlock);
 check('hotbar key selects stone', held === 'stone', held);
+
+// R4: the warning must show the curtain wall, not just the flat line — and the held
+// block must be big enough to see in first person.
+await page.evaluate(() => {
+  const g = window.__skyfall;
+  g.collapse.timer = 3.0;
+  g.collapse.warned = true;
+  g.syncDanger(0);
+});
+const warn = await page.evaluate(() => {
+  const g = window.__skyfall;
+  return {
+    wall: g.dangerWall.visible,
+    ring: g.dangerRing.visible,
+    wallOpacity: Number(g.dangerWall.material.opacity.toFixed(2)),
+    handScale: Number(g.hand.mesh.scale.x.toFixed(2)),
+  };
+});
+check('warning shows curtain wall + ring line', warn.wall && warn.ring && warn.wallOpacity > 0.15, JSON.stringify(warn));
+check('held block is visible scale', warn.handScale >= 0.2, `scale ${warn.handScale}`);
 
 // Force the next ring to fall and confirm the world shrinks.
 const beforeCollapse = await state();
