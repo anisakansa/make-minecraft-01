@@ -61,6 +61,21 @@ check('play starts', s.mode === 'playing', s.mode);
 check('player on ground', s.onGround, String(s.onGround));
 const startPos = s.pos;
 
+// The twist and the crystals have to be visible objects, not just HUD numbers: the warning
+// curtain, a beam per shard, a crystal that reads at distance and a held block in frame.
+const visuals = await page.evaluate(() => {
+  const g = window.__skyfall;
+  return {
+    curtain: Boolean(g.dangerGroup && g.dangerWall && g.dangerLine),
+    beams: g.crystals.shards.every((shard) => Boolean(shard.beam)),
+    crystalRadius: g.crystals.shards[0]?.core.geometry.parameters.radius ?? 0,
+    heldScale: g.hand.mesh.scale.x,
+  };
+});
+check('warning curtain + crystal beams exist', visuals.curtain && visuals.beams, JSON.stringify(visuals));
+check('crystal and held block are larger than a token',
+  visuals.crystalRadius >= 0.5 && visuals.heldScale >= 0.3, JSON.stringify(visuals));
+
 // Walk forward with a real key press. Software WebGL is slow, so hold it long enough
 // for the simulated clock to advance and measure against distance, not wall time.
 await page.keyboard.down('KeyW');
@@ -155,6 +170,18 @@ s = await state();
 check('ring collapse removes isle blocks', s.integrity < beforeCollapse.integrity && s.ring === beforeCollapse.ring - 1,
   `integrity ${beforeCollapse.integrity} -> ${s.integrity}, ring ${s.ring}`);
 check('collapse throws visible rubble', s.rubble >= 40, `${s.rubble} crumbs, toast "${s.toast}"`);
+
+// A warned ring raises the curtain wall itself, then the clock is pushed back out of the way.
+const curtain = await page.evaluate(() => {
+  const g = window.__skyfall;
+  g.collapse.timer = 2.0;
+  g.collapse.warned = true;
+  g.syncDanger(0);
+  const out = { visible: g.dangerGroup.visible, intensity: g.dangerWall.material.uniforms.uIntensity.value };
+  g.collapse.timer = 999;
+  return out;
+});
+check('warning raises the curtain wall', curtain.visible && curtain.intensity > 0.3, JSON.stringify(curtain));
 
 // Win by actually walking the player into each shard's pickup radius (no faked flags):
 // the crystal field, the collect handler and the win check all have to agree.

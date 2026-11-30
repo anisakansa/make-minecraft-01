@@ -3,7 +3,8 @@
 // summary and reports which button the player pressed. All copy lives in index.html.
 // Key exports: class Overlays (show/showEnd/hide) and formatClock(seconds).
 // The end card carries the run's real numbers — crystals, blocks placed, time, integrity and
-// score — so a loss still reads as a scored attempt rather than a dead stop.
+// score — so a loss still reads as a scored attempt rather than a dead stop. The same card
+// carries the six-of-six win (SKY RECLAIMED) that the screenshot set ends on.
 
 export function formatClock(seconds) {
   const total = Math.max(0, Math.floor(seconds));

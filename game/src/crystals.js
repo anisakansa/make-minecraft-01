@@ -36,9 +36,14 @@ export class CrystalField {
     scene.add(this.group);
     this.shards = [];
 
-    const coreGeometry = new THREE.OctahedronGeometry(0.3, 0);
-    const shellGeometry = new THREE.OctahedronGeometry(0.5, 0);
-    const ringGeometry = new THREE.TorusGeometry(0.62, 0.03, 6, 24);
+    // Big enough to read on a shrunk contact sheet: the shard is now roughly a block tall,
+    // so it still shows as a violet diamond from the far side of the isle.
+    const coreGeometry = new THREE.OctahedronGeometry(0.52, 0);
+    const shellGeometry = new THREE.OctahedronGeometry(0.86, 0);
+    const ringGeometry = new THREE.TorusGeometry(1.02, 0.05, 6, 28);
+    // A tall, open cylinder is the light beam that marks a crystal from a distance: it
+    // rises well above the shard, so a glimpse of violet in the sky points at the prize.
+    const beamGeometry = new THREE.CylinderGeometry(0.12, 0.26, 9, 10, 1, true);
 
     for (const spot of crystalSpots()) {
       const holder = new THREE.Group();
@@ -60,14 +65,44 @@ export class CrystalField {
       const halo = new THREE.Mesh(ringGeometry, new THREE.MeshBasicMaterial({
         color: 0xd9ccff,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.62,
         depthWrite: false,
       }));
       halo.rotation.x = Math.PI * 0.5;
-      holder.add(core, shell, halo);
+
+      const beam = new THREE.Mesh(beamGeometry, new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uColor: { value: new THREE.Color(0x9d86ff) }, uPulse: { value: 1 } },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uPulse;
+          varying vec2 vUv;
+          void main() {
+            float h = vUv.y;
+            float band = pow(sin(h * 3.14159), 1.35);
+            gl_FragColor = vec4(uColor, 0.22 * band * uPulse);
+          }
+        `,
+      }));
+      beam.position.y = 1.2;
+
+      holder.add(core, shell, halo, beam);
       this.group.add(holder);
 
-      this.shards.push({ holder, core, shell, halo, spot, collected: false, phase: spot.x * 0.6 + spot.z });
+      this.shards.push({
+        holder, core, shell, halo, beam, spot, collected: false,
+        phase: spot.x * 0.6 + spot.z,
+      });
     }
   }
 
@@ -89,6 +124,8 @@ export class CrystalField {
       shard.shell.rotation.y -= dt * 0.8;
       shard.halo.rotation.z += dt * 1.1;
       shard.halo.scale.setScalar(1 + Math.sin(time * 2.4 + shard.phase) * 0.06);
+      // The beam breathes a little so it reads as light rather than a solid rod.
+      shard.beam.material.uniforms.uPulse.value = 0.82 + 0.18 * Math.sin(time * 1.9 + shard.phase);
 
       const dx = shard.holder.position.x - playerPosition.x;
       const dy = shard.holder.position.y - playerPosition.y;

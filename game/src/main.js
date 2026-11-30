@@ -5,6 +5,7 @@
 // Main entry: the frame(now) loop kicked off by requestAnimationFrame after new Game(canvas, seed).
 // A staged shot passes dt 0 to Game.update, so the collapse clock, crystal bob and particles
 // all stay exactly where prepareShot placed them while the capture harness reads pixels.
+// Frames still render, so the curtain-wall and crystal-beam shaders settle at that same pose.
 
 import { Game } from './game.js';
 import { prepareShot } from './shots.js';

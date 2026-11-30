@@ -3,7 +3,8 @@
 // game ships no image files at all. Sixteen-pixel tiles keep the chunky voxel read.
 // Key export: createBlockAtlas() — plus tileUv(tileIndex) for mapping a tile to atlas UVs.
 // Sod, stone, timber, bridge planks and crystal glass are painted once into a 64 px atlas;
-// every face and the held-block model sample that one canvas texture.
+// every face and the held-block model sample that one canvas texture. Tiles use a seeded
+// RNG, so the atlas is byte-identical on every load.
 
 import * as THREE from 'three';
 import { createRng } from './rng.js';

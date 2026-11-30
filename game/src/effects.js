@@ -66,7 +66,8 @@ export class Crumbs {
   // A whole ring going over the edge: three chunks per block, thrown down and outward so
   // the collapse reads as falling rubble rather than blocks blinking out. depth > 0 drops
   // the debris further below the rim, which a frozen staged shot uses to hold the mid-air
-  // moment for the camera.
+  // moment for the camera. The cover thins the cells and scales the chunks up, so the fall
+  // reads as blocks rather than confetti.
   cascade(cells, ring = 1, { depth = 0, scale = 1 } = {}) {
     const stride = Math.max(1, Math.ceil(cells.length / 300));
     for (let i = 0; i < cells.length; i += stride) {

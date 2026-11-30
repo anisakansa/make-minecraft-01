@@ -2,8 +2,8 @@
 // The 3D stage: renderer, camera, a painted sky gradient, stars, drifting cloud slabs and
 // the lights that give the voxels their shape. Nothing here knows about gameplay.
 // Key export: class Stage — sizes and renders the scene via resize(), followCamera(dt) and render().
-// The sky is a shader sphere, the stars are points and the clouds are simple slabs: the
-// stage adds mood without a single downloaded texture or model.
+// The sky is a shader sphere and the stars are points: the stage adds mood without a single
+// downloaded texture or model.
 
 import * as THREE from 'three';
 

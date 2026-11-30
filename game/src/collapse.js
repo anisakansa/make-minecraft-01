@@ -3,8 +3,9 @@
 // all the way to the middle. Only the original isle is tagged with rings, so a bridge the
 // player builds outward is the one thing that does not fall — but it never stops the decay.
 // Key export: class CollapseClock — counts down, triggers ring drops and exposes the next
-// ring. The warning window is the twist's tell: the doomed ring is painted red in the world
-// and named on the HUD before it falls, so the player can plan a bridge around it.
+// ring. The warning window is the twist's tell: the doomed ring is marked by a glowing
+// curtain wall in the world and named on the HUD before it falls, so the player can plan a
+// bridge around it.
 
 import { COLLAPSE, ISLE } from './config.js';
 

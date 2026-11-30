@@ -90,24 +90,75 @@ export class Game {
     this.stage.scene.add(this.selectionBox);
   }
 
-  // A glowing line that traces the ring about to fall, so the warning has a place in the
-  // world and not just a banner: it brightens and blinks faster as the countdown runs out.
+  // The doomed rim painted into the world, so the twist is legible in the 3D view and not
+  // just on a banner: a thin glowing line pinned to the ground plus a translucent curtain
+  // wall that rises out of it. A flat ring alone reads in first person as a thick red band
+  // cutting across the view; the vertical curtain reads instead as "that strip is about to
+  // fall", which is the whole point of the warning.
   buildDangerRing() {
-    const geometry = new THREE.RingGeometry(0.96, 1, 128);
-    geometry.rotateX(-Math.PI * 0.5);
-    this.dangerRing = new THREE.Mesh(
-      geometry,
+    this.dangerGroup = new THREE.Group();
+    this.dangerGroup.visible = false;
+
+    const line = new THREE.Mesh(
+      new THREE.RingGeometry(0.986, 1.012, 160),
       new THREE.MeshBasicMaterial({
-        color: 0xff3300,
+        color: 0xff5a22,
         transparent: true,
-        opacity: 0,
+        opacity: 0.9,
         side: THREE.DoubleSide,
         depthWrite: false,
+        blending: THREE.AdditiveBlending,
       }),
     );
-    this.dangerRing.position.set(ISLE.centerX + 0.5, ISLE.surfaceY + 1.06, ISLE.centerZ + 0.5);
-    this.dangerRing.visible = false;
-    this.stage.scene.add(this.dangerRing);
+    line.rotation.x = -Math.PI * 0.5;
+    this.dangerLine = line;
+    this.dangerGroup.add(line);
+
+    // An open-ended cylinder is a wall with no caps. Its shader fades the light out with
+    // height and crawls slow bright streaks around the rim, so it reads as an edge about to
+    // give way rather than a solid tube.
+    const wallHeight = 3.6;
+    this.dangerWall = new THREE.Mesh(
+      new THREE.CylinderGeometry(1, 1, wallHeight, 144, 1, true),
+      new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uIntensity: { value: 0.8 },
+          uColor: { value: new THREE.Color(0xff4416) },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform float uIntensity;
+          uniform vec3 uColor;
+          varying vec2 vUv;
+          void main() {
+            float h = vUv.y;                      // 0 at the ground, 1 at the wall's top
+            float fade = pow(1.0 - h, 1.8);       // brightest at the lip, gone higher up
+            float streak = 0.55 + 0.45 * sin(vUv.x * 88.0 + uTime * 2.1);
+            float glow = fade * (0.55 + 0.45 * streak);
+            float lip = pow(1.0 - h, 6.0);
+            vec3 color = uColor * (0.9 + 0.6 * lip) + vec3(0.15, 0.02, 0.0) * glow;
+            gl_FragColor = vec4(color, uIntensity * (glow * 0.85 + lip * 0.55));
+          }
+        `,
+      }),
+    );
+    this.dangerWall.position.y = wallHeight * 0.5;
+    this.dangerGroup.add(this.dangerWall);
+
+    this.dangerGroup.position.set(ISLE.centerX + 0.5, ISLE.surfaceY + 1.02, ISLE.centerZ + 0.5);
+    this.stage.scene.add(this.dangerGroup);
   }
 
   // Highest block top on the doomed circle, so the glowing line lies on the ground.
@@ -126,17 +177,19 @@ export class Game {
   syncDanger(dt) {
     const warn = this.collapse.warning && !this.collapse.finished && this.collapse.ring > 0;
     if (!warn) {
-      this.dangerRing.visible = false;
+      this.dangerGroup.visible = false;
       this.warnBeat = 0;
       return;
     }
     const radius = this.collapse.ring + 0.5;
-    this.dangerRing.visible = true;
-    this.dangerRing.scale.set(radius, 1, radius);
+    this.dangerGroup.visible = true;
+    this.dangerGroup.scale.set(radius, 1, radius);
     const urgency = 1 - Math.min(1, this.collapse.secondsLeft / 5.5);
     const beat = 0.5 + 0.5 * Math.sin(this.time * (7 + urgency * 9));
-    this.dangerRing.material.opacity = 0.62 + beat * (0.22 + urgency * 0.16);
-    this.dangerRing.position.y = this.rimHeight(radius) + 0.03 + Math.sin(this.time * 8) * 0.04;
+    this.dangerLine.material.opacity = 0.55 + beat * (0.28 + urgency * 0.22);
+    this.dangerWall.material.uniforms.uTime.value = this.time;
+    this.dangerWall.material.uniforms.uIntensity.value = 0.5 + beat * (0.28 + urgency * 0.4);
+    this.dangerGroup.position.y = this.rimHeight(radius) + 0.02 + Math.sin(this.time * 8) * 0.03;
 
     // A quiet tremor under everything, plus a crack from the rim on a slow beat.
     this.shake = Math.max(this.shake, 0.05 + urgency * 0.04);
@@ -188,7 +241,7 @@ export class Game {
     this.shake = 0;
     this.target = null;
     this.warnBeat = 0;
-    this.dangerRing.visible = false;
+    this.dangerGroup.visible = false;
     this.heldBlock = 'bridge';
     this.player = new Player(this.world, this.spawnPoint());
     this.player.yaw = -1.91;
@@ -457,7 +510,7 @@ export class Game {
     this.sound.collapse();
     this.shake = 1.4;
     flash('collapse');
-    this.dangerRing.visible = false;
+    this.dangerGroup.visible = false;
     // Every block of the ring goes over the edge as rubble, so the twist is visible in play
     // and in the cover screenshot: hundreds of chunks, not a geometry swap.
     this.crumbs.cascade(event.removed, event.ring);
@@ -475,7 +528,7 @@ export class Game {
     this.input.exitLock();
     this.hand.setVisible(false);
     this.selectionBox.visible = false;
-    this.dangerRing.visible = false;
+    this.dangerGroup.visible = false;
     this.overlays.showEnd({
       won,
       reason,

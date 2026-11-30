@@ -49,9 +49,10 @@ export class Hand {
     this.camera = camera;
     this.material = new THREE.MeshLambertMaterial({ map: atlas });
     this.mesh = new THREE.Mesh(heldCubeGeometry([2, 2, 2]), this.material);
-    this.mesh.scale.setScalar(0.1);
-    this.mesh.position.set(0.52, -0.38, -0.9);
-    this.mesh.rotation.set(0.12, -0.55, 0.05);
+    // A held block you can actually see: at 0.1 it vanished in the corner of the frame.
+    this.mesh.scale.setScalar(0.32);
+    this.mesh.position.set(0.62, -0.45, -1.2);
+    this.mesh.rotation.set(0.16, -0.6, 0.06);
     this.mesh.castShadow = false;
     this.mesh.receiveShadow = false;
     this.mesh.frustumCulled = false;
@@ -84,8 +85,8 @@ export class Hand {
     this.clock += dt;
     this.swing = Math.max(0, this.swing - dt * 4.2);
     const bob = moving ? Math.sin(this.clock * 8) * 0.009 : 0;
-    const lift = Math.sin(this.swing * Math.PI) * 0.05;
-    this.mesh.position.set(0.52 + bob, -0.38 - lift + bob * 0.4, -0.9 + lift * 0.6);
-    this.mesh.rotation.z = 0.05 + this.swing * 0.2;
+    const lift = Math.sin(this.swing * Math.PI) * 0.06;
+    this.mesh.position.set(0.62 + bob, -0.45 - lift + bob * 0.4, -1.2 + lift * 0.6);
+    this.mesh.rotation.z = 0.06 + this.swing * 0.2;
   }
 }

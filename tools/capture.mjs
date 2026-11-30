@@ -5,16 +5,17 @@ import { chromium } from '/tmp/pw2/node_modules/playwright/index.mjs';
 import { writeFileSync } from 'node:fs';
 
 const shots = process.argv.slice(2);
-const targets = shots.length ? shots : ['collapse', 'start', 'play', 'lost'];
-// File names sort the way the cover must read: the mid-collapse moment first, then title,
-// play and the fail screen. The dossier orders screenshots by name, and the first is cover.
+const targets = shots.length ? shots : ['collapse', 'play', 'build', 'win'];
+// File names sort the way the set must read: the mid-collapse cover first, then first-person
+// play, the bridge build, and the six-of-six win. The dossier orders screenshots by name, and
+// the first is the cover.
 const SHOT_FILES = {
   collapse: '01-collapse.jpg',
-  start: '02-title.jpg',
-  play: '03-play.jpg',
-  lost: '04-lost.jpg',
-  build: 'build.jpg',
-  end: 'end.jpg',
+  play: '02-play.jpg',
+  build: '03-build.jpg',
+  win: '04-win.jpg',
+  start: 'title.jpg',
+  lost: 'lost.jpg',
 };
 const browser = await chromium.launch({
   args: ['--enable-unsafe-swiftshader', '--no-sandbox', '--no-proxy-server', '--proxy-bypass-list=*'],

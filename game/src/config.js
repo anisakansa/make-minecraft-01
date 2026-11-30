@@ -4,7 +4,8 @@
 
 export const WORLD = { width: 80, height: 48, depth: 80 };
 
-// The one floating isle: a disc of voxels whose edge falls away ring by ring.
+// The one floating isle: a disc of voxels whose edge falls away ring by ring. ringCount is
+// also the denominator the HUD shows as "RING n / 13".
 export const ISLE = {
   centerX: 40,
   centerZ: 40,

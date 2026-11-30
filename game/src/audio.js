@@ -5,6 +5,9 @@
 // drop reads as a disaster rather than a UI beep.
 // Key export: class SoundRack — the WebAudio sound board created once and fired by Game.
 
+// One master level for every effect, so mute and the default share a single number.
+const MASTER_GAIN = 0.5;
+
 export class SoundRack {
   constructor() {
     this.ctx = null;
@@ -23,7 +26,7 @@ export class SoundRack {
     if (!Ctx) return;
     this.ctx = new Ctx();
     this.master = this.ctx.createGain();
-    this.master.gain.value = 0.5;
+    this.master.gain.value = MASTER_GAIN;
     this.master.connect(this.ctx.destination);
 
     const length = Math.floor(this.ctx.sampleRate * 0.9);
@@ -39,7 +42,7 @@ export class SoundRack {
 
   toggleMute() {
     this.muted = !this.muted;
-    if (this.master) this.master.gain.value = this.muted ? 0 : 0.5;
+    if (this.master) this.master.gain.value = this.muted ? 0 : MASTER_GAIN;
     return this.muted;
   }
 

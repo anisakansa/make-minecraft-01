@@ -3,6 +3,7 @@
 // side and bottom face, whether it is solid, and what breaking it hands back. Bridge is the
 // fast, cheap block the player spends on reach; the isle's stone is the slower fallback.
 // Key exports: BLOCK/BLOCK_DEFS with the blockDef(id) and isSolid(id) lookups.
+// CRYSTAL is a glow tile used by pickups and debris; it is not on the placeable hotbar.
 
 export const AIR = 0;
 

@@ -3,7 +3,8 @@
 // the face normal that was hit and the empty cell in front of it (where a block goes).
 // Key export: raycastVoxel(world, origin, direction, maxDistance) → { block, normal, place, distance } | null.
 // The place cell is the empty neighbour across the hit face, which is exactly where a
-// bridge block must go to extend a walkway over the void.
+// bridge block must go to extend a walkway over the void. The DDA walk is bounded, so a ray
+// that never meets a solid block returns null instead of looping.
 
 import { AIR } from './blocks.js';
 

@@ -4,6 +4,7 @@
 // Key export: class VoxelWorld — get/set/clear/solid storage plus generate() and integrity().
 // Isle blocks carry a collapse ring (1 = centre, 13 = rim); islet blocks and anything the
 // player places carry ring 0, which is why a bridge can outlive the ground it left.
+// integrity() is isleBlocksLeft / isleBlocksStart, so the HUD reads 100% until a ring falls.
 
 import { WORLD, ISLE, ISLETS } from './config.js';
 import { AIR, BLOCK } from './blocks.js';

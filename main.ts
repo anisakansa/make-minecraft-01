@@ -15,7 +15,7 @@
 // Output contract: $MAKEFUN_OUTPUT_DIR/game/ (copied), /screenshots/ (copied) and /dossier.json
 // (buildDossier from vendor/makefun-game.ts).
 
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -49,9 +49,18 @@ const shotNames = existsSync(shotsDir)
 if (shotNames.length < 3 || shotNames.length > 4) {
   throw new Error(`screenshots/ must hold 3 or 4 images, found ${shotNames.length}`);
 }
+const JPEG_MAGIC = Buffer.from([0xff, 0xd8, 0xff]);
+const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
 for (const name of shotNames) {
-  const bytes = statSync(join(shotsDir, name)).size;
+  const shotPath = join(shotsDir, name);
+  const bytes = statSync(shotPath).size;
   if (bytes > 262144) throw new Error(`screenshots/${name} is ${bytes} bytes (cap 262144)`);
+  // The gate accepts only real PNG or JPEG renders, so refuse a stray text file or a
+  // mis-named asset here rather than shipping something the scorer will reject.
+  const head = readFileSync(shotPath).subarray(0, 8);
+  const isJpeg = head.subarray(0, 3).equals(JPEG_MAGIC);
+  const isPng = head.subarray(0, 4).equals(PNG_MAGIC);
+  if (!isJpeg && !isPng) throw new Error(`screenshots/${name} is neither PNG nor JPEG`);
 }
 
 const dossier = buildDossier(outDir, {
@@ -65,6 +74,11 @@ const dossier = buildDossier(outDir, {
 const dossierPath = join(outDir, 'dossier.json');
 writeFileSync(dossierPath, dossier);
 
+// Guard the dossier's own ceiling too (the bounty allows 1.5 MiB), then print a one-line
+// summary of what was handed in so a bad run is obvious without opening the JSON.
+const dossierBytes = statSync(dossierPath).size;
+if (dossierBytes > 1572864) throw new Error(`dossier.json is ${dossierBytes} bytes (cap 1572864)`);
+const gameFiles = readdirSync(outGame, { recursive: true }).length;
 const copied = existsSync(outShots) ? 1 : 0;
-console.log(`wrote ${dossierPath} (${statSync(dossierPath).size} bytes)`);
-console.log(`game/ copied, screenshots/ ${copied === 1 ? 'copied' : 'missing (add 3 or 4 renders)'}`);
+console.log(`wrote ${dossierPath} (${dossierBytes} bytes)`);
+console.log(`game/ copied (${gameFiles} entries), screenshots/ ${copied === 1 ? `copied (${shotNames.length})` : 'missing (add 3 or 4 renders)'}`);

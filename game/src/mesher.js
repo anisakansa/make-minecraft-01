@@ -3,7 +3,8 @@
 // each with an atlas tile, a directional shade and per-vertex ambient occlusion.
 // Key export: buildVoxelGeometry(world) — the single BufferGeometry Game hands to the chunk mesh.
 // Only faces that touch air are emitted, and a mined or collapsed block simply rebuilds the
-// one geometry: the whole isle stays a single draw call.
+// one geometry: the whole isle stays a single draw call. Ambient occlusion is baked per
+// vertex, so the isle keeps its depth as rings fall away from the edge.
 
 import * as THREE from 'three';
 import { AIR, BLOCK_DEFS } from './blocks.js';

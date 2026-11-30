@@ -3,7 +3,8 @@
 // and restart, and left/right click actions for mining and building.
 // Key export: class Input — held(), tapped(), movement(), takeLook()/takeMine()/takePlace().
 // Mining and placing fire once per click: the frame that consumes the flag clears it, so a
-// held mouse button never streams blocks into the world.
+// held mouse button never streams blocks into the world. Window blur clears held keys, so a
+// movement does not stick after tabbing away.
 
 export class Input {
   constructor(canvas) {
